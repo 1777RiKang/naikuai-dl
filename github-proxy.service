@@ -1,0 +1,14 @@
+[Unit]
+Description=GitHub Proxy Download Service
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/github-proxy.env
+ExecStart=/usr/bin/python3 /opt/github_proxy.py
+Restart=always
+RestartSec=5
+WorkingDirectory=/opt
+
+[Install]
+WantedBy=multi-user.target
